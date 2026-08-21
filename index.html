@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYCON Construction | Building The Future</title>
+<meta name="description" content="RYCON Construction — commercial, residential and industrial construction, architecture and renovation services in Lahore, Pakistan. 25+ years of engineering excellence.">
+<meta name="theme-color" content="#0B0B0B">
+
+<!-- Favicon (inline SVG, no external file needed) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230B0B0B'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial,sans-serif' font-weight='800' fill='%23facc15' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --gold:#facc15;
+    --gold-dim:rgba(250,204,21,.25);
+    --bg:#0B0B0B;
+    --panel:#111111;
+    --card:#151515;
+  }
+
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+
+  ::selection{background:var(--gold);color:#000}
+
+  /* Visible keyboard focus for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- Preloader ---------- */
+  #loader{
+    position:fixed;inset:0;z-index:100;
+    background:radial-gradient(circle at 25% 20%, #2b2100 0%, #0B0B0B 45%),
+               linear-gradient(135deg,#1c1706,#0B0B0B 60%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    transition:opacity .7s ease, visibility .7s ease;
+  }
+  #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+
+  .loader-blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.22;animation:blobFloat 6s ease-in-out infinite alternate}
+  .loader-blob.b1{width:380px;height:380px;background:#facc15;top:10%;left:8%}
+  .loader-blob.b2{width:340px;height:340px;background:#facc15;bottom:8%;right:8%;animation-delay:1.5s}
+  @keyframes blobFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-25px) scale(1.08)}}
+
+  .loader-ring-wrap{position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center}
+  .loader-ring-wrap::before{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, transparent 0%, var(--gold) 55%, transparent 75%);
+    animation:ringSpin 1.6s linear infinite;
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  }
+  .loader-ring-wrap::after{
+    content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(250,204,21,.15);
+  }
+  @keyframes ringSpin{to{transform:rotate(360deg)}}
+
+  .loader-core{
+    position:relative;width:76px;height:76px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #2b2100, #0B0B0B 70%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.7rem;font-weight:800;color:var(--gold);
+    box-shadow:0 0 0 1px rgba(250,204,21,.25) inset, 0 0 25px rgba(250,204,21,.35);
+    animation:corePulse 1.8s ease-in-out infinite;
+  }
+  @keyframes corePulse{
+    0%,100%{box-shadow:0 0 0 1px rgba(250,204,21,.25) inset, 0 0 15px rgba(250,204,21,.25)}
+    50%{box-shadow:0 0 0 1px rgba(250,204,21,.4) inset, 0 0 32px rgba(250,204,21,.55)}
+  }
+
+  .loader-mark{font-size:1.9rem;font-weight:800;color:var(--gold);letter-spacing:6px;margin-top:6px;animation:markFade .9s ease}
+  @keyframes markFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .loader-tagline{display:flex;align-items:center;gap:4px;color:#999;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+  .loader-tagline .dots span{animation:dotBounce 1.2s infinite ease-in-out;display:inline-block;color:var(--gold)}
+  .loader-tagline .dots span:nth-child(2){animation-delay:.15s}
+  .loader-tagline .dots span:nth-child(3){animation-delay:.3s}
+  @keyframes dotBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+  .loader-track{position:relative;width:220px;height:6px;background:#1a1a1a;border-radius:99px;overflow:hidden;border:1px solid rgba(250,204,21,.15)}
+  .loader-fill{position:relative;height:100%;width:0%;background:linear-gradient(90deg,#b8860b,var(--gold));border-radius:99px;transition:width .3s ease;overflow:hidden}
+  .loader-fill::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+    transform:translateX(-100%);animation:shimmer 1.1s infinite;
+  }
+  @keyframes shimmer{to{transform:translateX(100%)}}
+  .loader-percent{font-size:.8rem;color:#bbb;letter-spacing:2px;font-variant-numeric:tabular-nums}
+
+  /* ---------- Nav ---------- */
+  nav#navbar{border-bottom:1px solid transparent;transition:background .4s ease, box-shadow .4s ease, border-color .4s ease}
+  nav.scrolled{
+    background:rgba(0,0,0,.92);
+    box-shadow:0 4px 25px rgba(0,0,0,.5);
+    border-bottom:1px solid rgba(250,204,21,.25);
+  }
+  .brand-logo{transition:text-shadow .4s ease, letter-spacing .4s ease}
+  .brand-logo:hover{text-shadow:0 0 18px rgba(250,204,21,.7);letter-spacing:1px}
+
+  .nav-link{
+    position:relative;color:#e5e5e5;padding:8px 14px;border-radius:99px;
+    transition:color .3s ease, background .3s ease;
+  }
+  .nav-link::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--gold);
+    transform:scaleX(0);transform-origin:center;transition:transform .35s ease;border-radius:2px;
+  }
+  .nav-link:hover, .nav-link.active{color:var(--gold);background:rgba(250,204,21,.08)}
+  .nav-link:hover::after, .nav-link.active::after{transform:scaleX(1)}
+
+  #mobileMenu{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  #mobileMenu.open{max-height:400px}
+
+  .hamburger span{display:block;width:26px;height:2px;background:#facc15;margin:5px 0;transition:.4s}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* ---------- Cards ---------- */
+  .contact-card{
+    position:relative;background:var(--card);border:1px solid rgba(255,255,255,.1);
+    transition:background .6s ease, transform .6s ease, box-shadow .6s ease, border-color .6s ease;
+    overflow:hidden;
+  }
+  .contact-card::before{
+    content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;
+    background:conic-gradient(from 0deg, transparent 0%, var(--gold) 15%, transparent 30%, transparent 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .5s ease;animation:spin-border 4s linear infinite;pointer-events:none;
+  }
+  .contact-card:hover::before{opacity:1}
+  .contact-card:hover{
+    background:linear-gradient(135deg,#2b2100,#1a1a1a);
+    transform:translateY(-10px) scale(1.01);
+    box-shadow:0 0 25px rgba(255,215,0,.25), 0 0 60px rgba(255,215,0,.15);
+    border-color:var(--gold);
+  }
+  @keyframes spin-border{to{transform:rotate(360deg)}}
+
+  .team-card{background:var(--card);border:1px solid rgba(255,255,255,.1);transition:.5s}
+  .team-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--gold);
+    background:#1d1d1d;
+    box-shadow:0 0 35px rgba(250,204,21,.25);
+  }
+
+  /* Reusable spinning gold-border glow, used on service & project cards too */
+  .glow-card{position:relative;overflow:hidden}
+  .glow-card::before{
+    content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;
+    background:conic-gradient(from 0deg, transparent 0%, var(--gold) 15%, transparent 30%, transparent 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .5s ease;animation:spin-border 4s linear infinite;pointer-events:none;z-index:5;
+  }
+  .glow-card:hover::before{opacity:1}
+
+  .input-box{position:relative;margin-bottom:25px}
+  .input-box input, .input-box textarea{
+    width:100%;padding:18px;background:#111;border:2px solid #333;border-radius:10px;
+    outline:none;color:#fff;font-family:inherit;
+    transition:background-color .5s ease, border-color .4s ease, box-shadow .4s ease, transform .3s ease;
+  }
+  .input-box label{
+    position:absolute;left:18px;top:18px;color:#888;pointer-events:none;transition:.4s;
+    background:transparent;padding:0 6px;
+  }
+  /* Premium hover state: background tint + gentle lift, even before focus */
+  .input-box:hover input, .input-box:hover textarea{
+    background:#161307;border-color:#4a4021;
+  }
+
+  /* Focus state: richer gold-tinted background + animated glow */
+  .input-box input:focus, .input-box textarea:focus{
+    background:linear-gradient(135deg,#1c1706,#100e05);
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(250,204,21,.12), 0 0 25px rgba(250,204,21,.35);
+    transform:translateY(-2px);
+  }
+  /* Float the label only once there is real content — :placeholder-shown
+     (paired with placeholder=" " on the inputs) avoids the old bug where
+     empty *optional* fields (like phone) were floating the label already. */
+  .input-box input:focus + label, .input-box textarea:focus + label,
+  .input-box input:not(:placeholder-shown) + label,
+  .input-box textarea:not(:placeholder-shown) + label{
+    top:-12px;left:18px;font-size:13px;color:var(--gold);background:#181818;
+  }
+  .input-box:hover label{color:#d4d4d4}
+  .input-box .error-msg{display:none;color:#f87171;font-size:12px;margin-top:6px;padding-left:4px}
+  .input-box.invalid input, .input-box.invalid textarea{border-color:#f87171;background:#1a0f0f}
+  .input-box.invalid .error-msg{display:block}
+
+  /* Premium animated submit button */
+  .btn-shine{position:relative;overflow:hidden;isolation:isolate}
+  .btn-shine::after{
+    content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent);
+    transform:skewX(-20deg);transition:left .7s ease;z-index:1;
+  }
+  .btn-shine:hover::after{left:125%}
+
+
+  /* Soft glowing blobs behind the contact section for a premium ambient feel */
+  .glow-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;pointer-events:none;z-index:0}
+
+  .service-card{overflow:hidden;transition:.5s}
+  .service-card:hover{transform:translateY(-10px)}
+  .service-card img{transition:.8s}
+  .service-card:hover img{transform:scale(1.12)}
+  .service-card h3{transition:.4s}
+  .service-card:hover h3{color:var(--gold)}
+
+  /* Fallback background if a local image fails to load */
+  img.has-fallback{background:#1a1a1a}
+
+  /* Back to top */
+  #backToTop{
+    position:fixed;right:24px;bottom:24px;z-index:40;width:48px;height:48px;
+    background:var(--gold);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:800;opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:.35s;box-shadow:0 6px 20px rgba(0,0,0,.4);
+  }
+  #backToTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  #backToTop:hover{background:#fff}
+
+  /* Toast */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:60;
+    background:#111;border:1px solid var(--gold);color:#fff;padding:14px 26px;border-radius:10px;
+    opacity:0;pointer-events:none;transition:.4s;font-size:14px;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+
+<body class="bg-[#0B0B0B] text-white">
+
+<!-- ================= PRELOADER ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-blob b1"></div>
+  <div class="loader-blob b2"></div>
+
+  <div class="loader-ring-wrap">
+    <div class="loader-core">R</div>
+  </div>
+
+  <div class="loader-mark">RYCON</div>
+  <p class="loader-tagline">Building your experience<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+
+  <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+  <div class="loader-percent" id="loaderPercent">0%</div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<nav id="navbar" class="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-md transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+    <a href="#" class="brand-logo text-3xl font-bold text-yellow-500">RYCON</a>
+
+    <ul class="hidden md:flex gap-2">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#team" class="nav-link">Team</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn-shine hidden md:inline-block bg-yellow-500 text-black px-6 py-2.5 rounded font-bold hover:bg-yellow-400 hover:shadow-[0_0_20px_rgba(250,204,21,.5)] transition-all">
+      Get A Quote
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button id="hamburgerBtn" class="hamburger md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="md:hidden px-6 bg-black/95">
+    <ul class="flex flex-col gap-1 pb-6">
+      <li><a href="#about" class="nav-link block py-3 border-b border-white/10">About</a></li>
+      <li><a href="#services" class="nav-link block py-3 border-b border-white/10">Services</a></li>
+      <li><a href="#projects" class="nav-link block py-3 border-b border-white/10">Projects</a></li>
+      <li><a href="#team" class="nav-link block py-3 border-b border-white/10">Team</a></li>
+      <li><a href="#contact" class="nav-link block py-3 border-b border-white/10">Contact</a></li>
+      <li><a href="#contact" class="inline-block mt-4 bg-yellow-500 text-black px-6 py-3 rounded font-bold text-center">Get A Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="relative h-screen overflow-hidden">
+  <video autoplay muted loop playsinline id="heroVideo" class="absolute inset-0 w-full h-full object-cover" poster="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600">
+    <source src="image/vedio.mp4" type="video/mp4">
+  </video>
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <div class="relative z-10 h-full flex items-center">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-yellow-500 uppercase tracking-[5px] reveal">Construction Company</p>
+      <h1 class="text-5xl sm:text-6xl md:text-8xl font-bold mt-4 leading-tight reveal">Building The Future</h1>
+      <p class="text-gray-300 mt-6 max-w-2xl reveal">Delivering innovative construction, engineering and architectural solutions with excellence.</p>
+      <div class="flex flex-wrap gap-4 mt-8 reveal">
+        <a href="#projects" class="btn-shine inline-block bg-yellow-500 text-black px-8 py-4 rounded font-bold hover:bg-yellow-400 hover:shadow-[0_0_25px_rgba(250,204,21,.45)] transition-all">Explore Projects</a>
+        <a href="#contact" class="inline-block border border-white/30 text-white px-8 py-4 rounded font-bold hover:border-yellow-500 hover:text-yellow-500 hover:shadow-[0_0_20px_rgba(250,204,21,.25)] transition-all">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" aria-label="Scroll down" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-yellow-500 animate-bounce">
+    ↓
+  </a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="py-24">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200" alt="RYCON construction team working on a residential building site" class="rounded-xl reveal" loading="lazy">
+    <div class="reveal">
+      <p class="text-yellow-500 uppercase">About Us</p>
+      <h2 class="text-4xl md:text-5xl font-bold mt-4">Building Strong Foundations</h2>
+      <p class="text-gray-300 mt-6 leading-8">We deliver commercial, residential and industrial projects with innovation, quality and safety at the core of every build.</p>
+      <div class="grid grid-cols-2 gap-8 mt-10">
+        <div><h3 class="text-yellow-500 text-4xl font-bold counter" data-target="850">0</h3><p>Projects</p></div>
+        <div><h3 class="text-yellow-500 text-4xl font-bold counter" data-target="25">0</h3><p>Years</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="py-24 bg-[#111111]">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">Why Choose Us</h2>
+
+    <div class="grid md:grid-cols-3 gap-12 text-center">
+      <div class="md:border-r border-white/10 md:pr-6 reveal">
+        <div class="text-yellow-500 text-6xl mb-6" aria-hidden="true">🏗️</div>
+        <h3 class="text-xl font-bold mb-4">Health &amp; Safety First</h3>
+        <p class="text-gray-400">We follow strict safety protocols and maintain the highest industry standards.</p>
+      </div>
+
+      <div class="md:border-r border-white/10 md:pr-6 reveal">
+        <div class="text-yellow-500 text-6xl mb-6" aria-hidden="true">⚙️</div>
+        <h3 class="text-xl font-bold mb-4">Experienced Experts</h3>
+        <p class="text-gray-400">Our team consists of highly qualified engineers and project managers.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="text-yellow-500 text-6xl mb-6" aria-hidden="true">🚧</div>
+        <h3 class="text-xl font-bold mb-4">We're Innovative</h3>
+        <p class="text-gray-400">Modern construction methods and advanced technology in every project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><h3 class="text-yellow-500 text-5xl font-bold counter" data-target="850">0</h3><p>Projects</p></div>
+    <div class="reveal"><h3 class="text-yellow-500 text-5xl font-bold counter" data-target="120">0</h3><p>Engineers</p></div>
+    <div class="reveal"><h3 class="text-yellow-500 text-5xl font-bold counter" data-target="25">0</h3><p>Years</p></div>
+    <div class="reveal"><h3 class="text-yellow-500 text-5xl font-bold counter" data-target="98" data-suffix="%">0</h3><p>Satisfaction</p></div>
+  </div>
+</section>
+
+<!-- ================= WHAT WE OFFER ================= -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">What We Offer</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="group reveal">
+        <div class="overflow-hidden rounded-xl">
+          <img src="image/house repair.png" alt="House repair and maintenance work" class="w-full h-64 object-cover transition duration-700 group-hover:scale-110 has-fallback" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800'">
+        </div>
+        <h3 class="text-2xl font-bold mt-6">House Repair</h3>
+        <p class="text-gray-400 mt-3">Professional repair and maintenance solutions for residential properties.</p>
+      </div>
+
+      <div class="group reveal">
+        <div class="overflow-hidden rounded-xl">
+          <img src="image/2nd.png" alt="Commercial building under construction" class="w-full h-64 object-cover transition duration-700 group-hover:scale-110 has-fallback" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800'">
+        </div>
+        <h3 class="text-2xl font-bold mt-6">Construction Buildings</h3>
+        <p class="text-gray-400 mt-3">Commercial and industrial construction with superior quality standards.</p>
+      </div>
+
+      <div class="group reveal">
+        <div class="overflow-hidden rounded-xl">
+          <img src="image/design.png" alt="Architectural concept design drawing" class="w-full h-64 object-cover transition duration-700 group-hover:scale-110 has-fallback" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800'">
+        </div>
+        <h3 class="text-2xl font-bold mt-6">Conceptual Designs</h3>
+        <p class="text-gray-400 mt-3">Creative architectural planning and modern design concepts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="pt-0 pb-24 bg-[#111111]">
+  <div class="max-w-7xl mx-auto px-6 pt-24">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">Our Services</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="service-card glow-card group relative overflow-hidden rounded-xl h-80 cursor-pointer reveal">
+        <img src="image/images.jfif" alt="Construction site with workers and machinery" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 has-fallback" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541976590-713941681591?w=900'">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 p-8 flex flex-col justify-end h-full transition-transform duration-500 group-hover:-translate-y-3">
+          <h3 class="text-2xl font-bold mb-2">Construction</h3>
+          <p class="text-gray-300">Commercial and residential construction.</p>
+        </div>
+      </div>
+
+      <div class="service-card glow-card group relative overflow-hidden rounded-xl h-80 cursor-pointer reveal">
+        <img src="image/archit.jfif" alt="Architectural blueprint and building design" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 has-fallback" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900'">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 p-8 flex flex-col justify-end h-full transition-transform duration-500 group-hover:-translate-y-3">
+          <h3 class="text-2xl font-bold mb-2">Architecture</h3>
+          <p class="text-gray-300">Planning and design solutions.</p>
+        </div>
+      </div>
+
+      <div class="service-card glow-card group relative overflow-hidden rounded-xl h-80 cursor-pointer reveal">
+        <img src="image/renov.jfif" alt="Home renovation in progress" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 has-fallback" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900'">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 p-8 flex flex-col justify-end h-full transition-transform duration-500 group-hover:-translate-y-3">
+          <h3 class="text-2xl font-bold mb-2">Renovation</h3>
+          <p class="text-gray-300">Modern renovation services.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="py-24 bg-[#0B0B0B]">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">Featured Projects</h2>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="glow-card relative overflow-hidden rounded-2xl group cursor-pointer h-96 reveal transition-transform duration-500 hover:-translate-y-2">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200" alt="Skyline Tower commercial high-rise" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute bottom-0 p-6 translate-y-8 group-hover:translate-y-0 transition duration-500">
+          <h3 class="text-2xl font-bold text-white">Skyline Tower</h3>
+          <p class="text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition duration-500">Modern commercial high-rise development.</p>
+        </div>
+      </div>
+
+      <div class="glow-card relative overflow-hidden rounded-2xl group cursor-pointer h-96 reveal transition-transform duration-500 hover:-translate-y-2">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200" alt="Industrial complex construction" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute bottom-0 p-6 translate-y-8 group-hover:translate-y-0 transition duration-500">
+          <h3 class="text-2xl font-bold text-white">Industrial Complex</h3>
+          <p class="text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition duration-500">Large-scale industrial construction project.</p>
+        </div>
+      </div>
+
+      <div class="glow-card relative overflow-hidden rounded-2xl group cursor-pointer h-96 reveal transition-transform duration-500 hover:-translate-y-2">
+        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200" alt="Luxury residential home" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute bottom-0 p-6 translate-y-8 group-hover:translate-y-0 transition duration-500">
+          <h3 class="text-2xl font-bold text-white">Luxury Residence</h3>
+          <p class="text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition duration-500">Premium residential construction and design.</p>
+        </div>
+      </div>
+
+      <div class="glow-card relative overflow-hidden rounded-2xl group cursor-pointer h-96 reveal transition-transform duration-500 hover:-translate-y-2">
+        <img src="https://images.unsplash.com/photo-1541976590-713941681591?w=1200" alt="Bridge infrastructure engineering project" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute bottom-0 p-6 translate-y-8 group-hover:translate-y-0 transition duration-500">
+          <h3 class="text-2xl font-bold text-white">Bridge Project</h3>
+          <p class="text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition duration-500">Advanced infrastructure and bridge engineering.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL WIDTH FEATURE IMAGE -->
+  <div class="relative w-full overflow-hidden group cursor-pointer mt-20">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=2000" alt="Mega construction project aerial view" class="w-full h-[450px] md:h-[650px] object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 flex items-center justify-center text-center">
+      <div class="px-6">
+        <p class="text-yellow-500 uppercase tracking-[5px] mb-4">Featured Project</p>
+        <h2 class="text-4xl sm:text-5xl md:text-8xl font-bold text-white">Mega Construction Project</h2>
+        <p class="text-gray-300 mt-6 text-lg md:text-xl max-w-3xl mx-auto">Building the future with innovation, engineering excellence and world-class construction solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section id="team" class="py-24 bg-[#111111]">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 reveal">Our Team</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="team-card p-8 rounded-2xl text-center reveal">
+        <h3 class="text-2xl font-bold">John Smith</h3>
+        <p class="text-gray-400">Project Manager</p>
+      </div>
+      <div class="team-card p-8 rounded-2xl text-center reveal">
+        <h3 class="text-2xl font-bold">David Lee</h3>
+        <p class="text-gray-400">Lead Engineer</p>
+      </div>
+      <div class="team-card p-8 rounded-2xl text-center reveal">
+        <h3 class="text-2xl font-bold">Michael Brown</h3>
+        <p class="text-gray-400">Architect</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="py-24">
+  <div class="max-w-5xl mx-auto px-6 text-center reveal">
+    <h2 class="text-4xl md:text-5xl font-bold mb-10">Client Testimonials</h2>
+    <p class="text-gray-300 text-lg md:text-xl">"Outstanding construction quality and professional project management from start to finish."</p>
+    <p class="text-yellow-500 mt-6 font-semibold">— Ahmed Khan</p>
+  </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section class="py-24 bg-yellow-500 text-black">
+  <div class="max-w-7xl mx-auto px-6 text-center reveal">
+    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold">Ready To Start Your Project?</h2>
+    <p class="mt-4">Let's build something exceptional together.</p>
+    <a href="#contact" class="btn-shine inline-block mt-8 bg-black text-yellow-500 px-8 py-4 rounded font-bold hover:bg-gray-900 hover:shadow-[0_0_25px_rgba(0,0,0,.4)] transition-all">Request A Quote</a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="relative py-24 bg-[#111111] overflow-hidden">
+  <div class="glow-blob" style="width:500px;height:500px;background:#facc15;top:-150px;left:-150px;"></div>
+  <div class="glow-blob" style="width:450px;height:450px;background:#facc15;bottom:-180px;right:-150px;"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
+    <p class="text-yellow-500 uppercase tracking-[5px] text-center reveal">Get In Touch</p>
+    <h2 class="text-4xl md:text-5xl font-bold text-center mt-4 mb-16 reveal">Let's Build Something Great Together</h2>
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+      <!-- LEFT: FORM -->
+      <div class="contact-card p-8 md:p-10 rounded-2xl border border-white/10 reveal">
+        <h3 class="text-3xl font-bold mb-8">Send Us A Message</h3>
+
+        <form id="contactForm" class="space-y-5" novalidate>
+          <div class="input-box">
+            <input type="text" id="cf-name" name="name" placeholder=" " required aria-required="true">
+            <label for="cf-name">Your Name</label>
+            <p class="error-msg">Please enter your name.</p>
+          </div>
+
+          <div class="input-box">
+            <input type="email" id="cf-email" name="email" placeholder=" " required aria-required="true">
+            <label for="cf-email">Email Address</label>
+            <p class="error-msg">Please enter a valid email address.</p>
+          </div>
+
+          <div class="input-box">
+            <input type="tel" id="cf-phone" name="phone" placeholder=" ">
+            <label for="cf-phone">Phone Number</label>
+          </div>
+
+          <div class="input-box">
+            <input type="text" id="cf-subject" name="subject" placeholder=" " required aria-required="true">
+            <label for="cf-subject">Subject</label>
+            <p class="error-msg">Please enter a subject.</p>
+          </div>
+
+          <div class="input-box">
+            <textarea rows="6" id="cf-message" name="message" placeholder=" " required aria-required="true"></textarea>
+            <label for="cf-message">Project Details</label>
+            <p class="error-msg">Please tell us about your project.</p>
+          </div>
+
+          <button type="submit" class="btn-shine w-full bg-yellow-500 text-black py-4 rounded-lg font-bold hover:bg-yellow-400 hover:shadow-[0_0_25px_rgba(250,204,21,.5)] transition-all duration-300">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT: INFO -->
+      <div class="contact-card p-8 md:p-10 rounded-2xl border border-white/10 reveal">
+        <h3 class="text-3xl font-bold mb-8">Contact Information</h3>
+
+        <div class="space-y-8">
+          <div>
+            <p class="text-yellow-500 text-xl font-bold">📍 Office Address</p>
+            <p class="text-gray-400 mt-3 leading-7">Main Boulevard Gulberg, Lahore, Pakistan</p>
+          </div>
+
+          <div>
+            <p class="text-yellow-500 text-xl font-bold">📞 Phone Number</p>
+            <p class="text-gray-400 mt-3"><a href="tel:+923001234567" class="hover:text-yellow-500 transition">+92 300 1234567</a></p>
+          </div>
+
+          <div>
+            <p class="text-yellow-500 text-xl font-bold">✉ Email Address</p>
+            <p class="text-gray-400 mt-3"><a href="mailto:info@rycon.com" class="hover:text-yellow-500 transition">info@rycon.com</a></p>
+          </div>
+
+          <div>
+            <p class="text-yellow-500 text-xl font-bold">⏰ Working Hours</p>
+            <p class="text-gray-400 mt-3">Monday - Saturday<br>9:00 AM - 6:00 PM</p>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <p class="text-gray-400 leading-7">
+              Our experienced construction specialists are ready to discuss your project requirements. Contact us today and let's transform your vision into reality with quality craftsmanship and innovative construction solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="py-10 text-center border-t border-white/10">
+  <h3 class="text-2xl font-bold text-yellow-500">RYCON</h3>
+  <p class="text-gray-400 mt-4">Building excellence through innovation and quality.</p>
+  <p class="text-gray-500 mt-4">© 2026 All Rights Reserved.</p>
+</footer>
+
+<!-- Back to top button -->
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Toast for form feedback -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   1. PRELOADER
+========================================================= */
+window.addEventListener("load", () => {
+  const fill = document.getElementById("loaderFill");
+  const percentEl = document.getElementById("loaderPercent");
+  const loader = document.getElementById("loader");
+
+  let count = 0;
+  const interval = setInterval(() => {
+    count += 4;
+    if (count >= 100) count = 100;
+    fill.style.width = count + "%";
+    percentEl.textContent = count + "%";
+    if (count >= 100) clearInterval(interval);
+  }, 40);
+
+  setTimeout(() => loader.classList.add("hide"), 900);
+});
+
+/* =========================================================
+   2. MOBILE MENU TOGGLE
+========================================================= */
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+
+hamburgerBtn.addEventListener("click", () => {
+  const isOpen = mobileMenu.classList.toggle("open");
+  hamburgerBtn.classList.toggle("open", isOpen);
+  hamburgerBtn.setAttribute("aria-expanded", isOpen);
+});
+
+// Close mobile menu after tapping a link
+document.querySelectorAll("#mobileMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileMenu.classList.remove("open");
+    hamburgerBtn.classList.remove("open");
+    hamburgerBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* =========================================================
+   3. NAVBAR SCROLL STATE + BACK TO TOP
+========================================================= */
+const navbar = document.getElementById("navbar");
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  const scrolled = window.scrollY > 60;
+  navbar.classList.toggle("scrolled", scrolled);
+  backToTop.classList.toggle("show", window.scrollY > 500);
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* =========================================================
+   4. SCROLL-SPY: highlight active nav link
+========================================================= */
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
+
+const spyObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute("id");
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+      });
+    }
+  });
+}, { rootMargin: "-40% 0px -50% 0px" });
+
+sections.forEach(sec => spyObserver.observe(sec));
+
+/* =========================================================
+   5. REVEAL-ON-SCROLL ANIMATIONS
+========================================================= */
+const revealEls = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* =========================================================
+   6. ANIMATED STAT COUNTERS
+========================================================= */
+const counters = document.querySelectorAll(".counter");
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || "+";
+    const duration = 1500;
+    const start = performance.now();
+
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const value = Math.floor(progress * target);
+      el.textContent = value + (progress === 1 ? suffix : "");
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(c => counterObserver.observe(c));
+
+/* =========================================================
+   7. CONTACT FORM VALIDATION + SUBMIT FEEDBACK
+   (No backend attached — swap the fetch() call below for
+   your real endpoint, e.g. Formspree, EmailJS, or your API.)
+========================================================= */
+const form = document.getElementById("contactForm");
+const toast = document.getElementById("toast");
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+function validateField(input) {
+  const box = input.closest(".input-box");
+  const isEmail = input.type === "email";
+  let valid = input.value.trim().length > 0;
+  if (isEmail && valid) {
+    valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+  }
+  box.classList.toggle("invalid", !valid && input.required);
+  return valid || !input.required;
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const requiredFields = form.querySelectorAll("[required]");
+  let allValid = true;
+  requiredFields.forEach(field => {
+    if (!validateField(field)) allValid = false;
+  });
+
+  if (!allValid) {
+    showToast("Please fill in all required fields correctly.");
+    return;
+  }
+
+  // Simulate a successful send. Replace with a real request, e.g.:
+  // fetch("YOUR_ENDPOINT", { method: "POST", body: new FormData(form) })
+  showToast("Thank you! Your message has been sent — we'll be in touch shortly.");
+  form.reset();
+  form.querySelectorAll(".input-box").forEach(box => box.classList.remove("invalid"));
+});
+
+form.querySelectorAll("input, textarea").forEach(field => {
+  field.addEventListener("blur", () => validateField(field));
+});
+
+/* =========================================================
+   8. GRACEFUL VIDEO FALLBACK
+   If the local hero video can't be found, hide the <video>
+   so the poster image (already set) shows cleanly instead.
+========================================================= */
+const heroVideo = document.getElementById("heroVideo");
+heroVideo.addEventListener("error", () => { heroVideo.style.display = "none"; }, true);
+</script>
+</body>
+</html>
